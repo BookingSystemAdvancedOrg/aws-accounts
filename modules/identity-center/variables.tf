@@ -32,3 +32,9 @@ variable "developer_permission_set_name" {
   type        = string
   default     = "PowerUserAccess"
 }
+
+variable "billing_readers" {
+  description = "Usernames (already in customer_users) who get BillingReadOnly in the management account: bills, invoices, payments and cost views, read only."
+  type        = list(string)
+  default     = []
+}
