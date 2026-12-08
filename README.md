@@ -12,6 +12,10 @@ Adding a customer to `customers.tfvars` produces:
   accounts
 - 1 Identity Center user per entry in `customer_users`, added to the
   matching group by username prefix (`a-` -> admin, `d-` -> developer)
+- `billing_readers` (usernames already in `customer_users`): the
+  `BillingReadOnly` permission set (`AWSBillingReadOnlyAccess` plus invoice
+  PDFs) in the management account, where the organization's bills and
+  invoices are. Read only
 - 1 GitHub OIDC provider + `AdministratorAccess` IAM role
   (`github-actions-deploy`) in **each** of the dev/production accounts, trusting
   only one repo (`deploy_repo`, default `infrastructure`):

@@ -62,3 +62,13 @@ variable "github_org" {
   type        = string
   default     = "BookingSystemAdvancedOrg"
 }
+
+variable "billing_readers" {
+  description = <<-EOT
+    Identity Center usernames (each must also be listed in customer_users)
+    who may read AWS billing in the management account: bills, invoices
+    (PDF), payments, Cost Explorer. Read only, no changes. Example: ["d-arya"].
+  EOT
+  type        = list(string)
+  default     = []
+}
