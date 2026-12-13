@@ -21,5 +21,6 @@ customer_users = {
 # Read-only AWS billing (bills, invoices, payments) in the management account.
 # Each name must also be in customer_users above.
 billing_readers = [
+  "a-lamo",
   "d-arya",
 ]
