@@ -26,6 +26,11 @@ Adding a customer to `customers.tfvars` produces:
   imported as they were and locked to the `infrastructure` repo. They live here
   because the infrastructure pipeline signs in with them and must not manage
   its own trust
+- 1 IAM role `booqy-invoice-reader` in the management account
+  (`modules/invoice-reader`): only `invoicing:ListInvoiceSummaries`, assumable
+  only by the finance-rollup roles in Booqy's dev and production accounts
+  (`invoice_reader_trusted_role_arns`), so the console's AWS costs page sees
+  every invoice of the Organization, the management account's own included
 
 ## Why two Terraform roots
 
@@ -53,6 +58,7 @@ customers.tfvars                                # the only file you edit day-to-
 modules/organizations/                          # OUs + accounts
 modules/identity-center/                        # groups, users, permission sets, assignments
 modules/github-oidc/                             # OIDC provider + deploy role (single account)
+modules/invoice-reader/                          # management-account invoice list role for finance-rollup
 account-baseline/                                # per-account root that calls modules/github-oidc
 ```
 
@@ -101,3 +107,12 @@ account-baseline/                                # per-account root that calls m
 - Permission sets (`AdministratorAccess` / `PowerUserAccess`) are created
   once and shared across all customers; only the group -> account assignment
   is per customer, so there's no permission-set sprawl as customers grow.
+- `booqy-invoice-reader` is the first IAM role this root module creates in
+  the management account itself. The management deploy role (made by hand,
+  see bootstrap step 2, its policy is not in this repo) must allow
+  `iam:CreateRole`, `iam:GetRole`, `iam:UpdateRole`, `iam:UpdateAssumeRolePolicy`,
+  `iam:TagRole`, `iam:PutRolePolicy`, `iam:GetRolePolicy`, `iam:ListRolePolicies`,
+  `iam:ListAttachedRolePolicies`, `iam:ListInstanceProfilesForRole`,
+  `iam:DeleteRolePolicy` and `iam:DeleteRole` on that role, or the apply fails.
+  Its trusted roles must exist before the apply (IAM rejects unknown
+  principals); if one is recreated, re-apply so the trust follows the new role.

@@ -32,3 +32,8 @@ output "identity_center_groups" {
   description = "Map of customer -> { admin_group_id, developer_group_id }."
   value       = module.identity_center.customer_groups
 }
+
+output "invoice_reader_role_arn" {
+  description = "ARN of booqy-invoice-reader, set as aws_invoice_role_arn in the infrastructure repo."
+  value       = module.invoice_reader.role_arn
+}

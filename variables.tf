@@ -72,3 +72,12 @@ variable "billing_readers" {
   type        = list(string)
   default     = []
 }
+
+variable "invoice_reader_trusted_role_arns" {
+  description = "Roles that may assume booqy-invoice-reader in the management account (list AWS invoice summaries only): the finance-rollup execution roles in Booqy's dev and prod accounts."
+  type        = list(string)
+  default = [
+    "arn:aws:iam::877653167825:role/dev-finance-rollup-role",
+    "arn:aws:iam::343695380960:role/finance-rollup-role",
+  ]
+}
