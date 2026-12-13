@@ -17,3 +17,11 @@ module "identity_center" {
   # customer -> { dev_account_id, prod_account_id }
   customer_accounts = module.organizations.customer_accounts
 }
+
+# Lets the Booqy platform's finance-rollup (dev and prod) list the AWS
+# invoices, which the management account receives for the whole Organization.
+module "invoice_reader" {
+  source = "./modules/invoice-reader"
+
+  trusted_role_arns = var.invoice_reader_trusted_role_arns
+}

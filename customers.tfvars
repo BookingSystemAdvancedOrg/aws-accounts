@@ -24,3 +24,10 @@ billing_readers = [
   "a-lamo",
   "d-arya",
 ]
+
+# Roles that may assume booqy-invoice-reader in the management account
+# (invoicing:ListInvoiceSummaries only): Booqy's finance-rollup in dev and prod.
+invoice_reader_trusted_role_arns = [
+  "arn:aws:iam::877653167825:role/dev-finance-rollup-role",
+  "arn:aws:iam::343695380960:role/finance-rollup-role",
+]
