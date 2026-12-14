@@ -34,3 +34,14 @@ invoice_reader_trusted_role_arns = [
   "arn:aws:iam::343695380960:role/finance-rollup-role",
   "arn:aws:iam::343695380960:role/platform-tenants-role",
 ]
+
+# On every AWS VAT invoice (bokföring, VAT deduction): registered in the
+# management account, inherited by all member accounts.
+company_tax = {
+  vat_number      = "SE559594881001"
+  legal_name      = "IT Hjälparna Nordic AB"
+  address_line1   = "Vallmovägen 9"
+  city            = "Finspång"
+  state_or_region = "Östergötlands län"
+  postal_code     = "61246"
+}

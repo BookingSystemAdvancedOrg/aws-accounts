@@ -27,10 +27,17 @@ Adding a customer to `customers.tfvars` produces:
   because the infrastructure pipeline signs in with them and must not manage
   its own trust
 - 1 IAM role `booqy-invoice-reader` in the management account
-  (`modules/invoice-reader`): only `invoicing:ListInvoiceSummaries`, assumable
-  only by the finance-rollup roles in Booqy's dev and production accounts
+  (`modules/invoice-reader`): only `invoicing:ListInvoiceSummaries` and
+  `invoicing:GetInvoicePDF`, assumable only by the finance-rollup roles in
+  Booqy's dev and production accounts and prod's console Lambda
   (`invoice_reader_trusted_role_arns`), so the console's AWS costs page sees
-  every invoice of the Organization, the management account's own included
+  every invoice of the Organization, the management account's own included,
+  and prod saves each invoice PDF to Google Drive
+- The company's tax registration (`modules/tax-settings`, `company_tax`):
+  name, address and VAT number in the management account with tax
+  inheritance on, so every AWS VAT invoice of the Organization names the
+  company (the Tax Settings API through the AWS CLI in the reviewed apply:
+  the AWS provider has no resource for it)
 
 ## Why two Terraform roots
 

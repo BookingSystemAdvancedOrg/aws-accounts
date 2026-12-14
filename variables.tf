@@ -81,3 +81,15 @@ variable "invoice_reader_trusted_role_arns" {
     "arn:aws:iam::343695380960:role/finance-rollup-role",
   ]
 }
+
+variable "company_tax" {
+  description = "The company's tax details AWS writes on every VAT invoice of the Organization (modules/tax-settings)."
+  type = object({
+    vat_number      = string
+    legal_name      = string
+    address_line1   = string
+    city            = string
+    state_or_region = string
+    postal_code     = string
+  })
+}
