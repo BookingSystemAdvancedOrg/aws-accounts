@@ -26,8 +26,11 @@ billing_readers = [
 ]
 
 # Roles that may assume booqy-invoice-reader in the management account
-# (invoicing:ListInvoiceSummaries only): Booqy's finance-rollup in dev and prod.
+# (invoicing:ListInvoiceSummaries and GetInvoicePDF only): Booqy's
+# finance-rollup in dev and prod, and prod's console Lambda, the one that
+# saves each AWS invoice PDF to Google Drive.
 invoice_reader_trusted_role_arns = [
   "arn:aws:iam::877653167825:role/dev-finance-rollup-role",
   "arn:aws:iam::343695380960:role/finance-rollup-role",
+  "arn:aws:iam::343695380960:role/platform-tenants-role",
 ]
